@@ -1,0 +1,135 @@
+<Player>:
+    canvas:
+        # Cannon base
+        Color:
+            rgba: 0.3, 0.3, 0.3, 1
+        Rectangle:
+            pos: (self.x + self.width * 0.2, self.y)
+            size: (self.width * 0.6, self.height * 0.4)
+        # Cannon body
+        Color:
+            rgba: 0.4, 0.4, 0.4, 1
+        Rectangle:
+            pos: (self.x + self.width * 0.3, self.y + self.height * 0.2)
+            size: (self.width * 0.4, self.height * 0.6)
+        # Wheels
+        Color:
+            rgba: 0.2, 0.2, 0.2, 1
+        Ellipse:
+            pos: (self.x + self.width * 0.1, self.y - 5)
+            size: (15, 15)
+        Ellipse:
+            pos: (self.x + self.width * 0.75, self.y - 5)
+            size: (15, 15)
+        # Barrel rotation
+        PushMatrix:
+        Rotate:
+            angle: self.angle - 90
+            origin: (self.center_x, self.y + self.height * 0.5)
+        Color:
+            rgba: 0.5, 0.5, 0.5, 1
+        Rectangle:
+            pos: (self.center_x - 4, self.y + self.height * 0.4)
+            size: (8, self.height * 0.8)
+        Color:
+            rgba: 0.6, 0.6, 0.6, 1
+        Rectangle:
+            pos: (self.center_x - 6, self.y + self.height * 0.9)
+            size: (12, 20)
+        PopMatrix:
+
+<Bullet>:
+    canvas:
+        Color:
+            rgba: 1, 1, 0.6, 1
+        Ellipse:
+            pos: self.pos
+            size: self.size
+
+<Explosion>:
+    canvas:
+        Color:
+            rgba: 1, 0.3, 0, self.opacity
+        Ellipse:
+            pos: self.pos
+            size: self.size
+
+<Paratrooper>:
+    canvas:
+        # Parachute
+        Color:
+            rgba: 1, 1, 1, 1
+        Ellipse:
+            pos: (self.x + self.width * 0.1, self.y + self.height * 0.7)
+            size: (self.width * 0.8, self.height * 0.3)
+        # Parachute strings
+        Color:
+            rgba: 0.8, 0.8, 0.8, 1
+        Line:
+            points: [self.center_x, self.y + self.height, self.x + self.width * 0.2, self.y + self.height * 0.7]
+            width: 1
+        Line:
+            points: [self.center_x, self.y + self.height, self.x + self.width * 0.8, self.y + self.height * 0.7]
+            width: 1
+        Line:
+            points: [self.center_x, self.y + self.height, self.x + self.width * 0.3, self.y + self.height * 0.8]
+            width: 1
+        Line:
+            points: [self.center_x, self.y + self.height, self.x + self.width * 0.7, self.y + self.height * 0.8]
+            width: 1
+        # Head
+        Color:
+            rgba: 0.9, 0.7, 0.5, 1
+        Ellipse:
+            pos: (self.x + self.width * 0.35, self.y + self.height * 0.35)
+            size: (self.width * 0.3, self.height * 0.25)
+        # Body
+        Color:
+            rgba: 0.6, 0.6, 0.8, 1
+        Rectangle:
+            pos: (self.x + self.width * 0.4, self.y + self.height * 0.1)
+            size: (self.width * 0.2, self.height * 0.3)
+        # Arms
+        Color:
+            rgba: 0.9, 0.7, 0.5, 1
+        Line:
+            points: [self.x + self.width * 0.4, self.y + self.height * 0.3, self.x + self.width * 0.3, self.y + self.height * 0.25]
+            width: 3
+        Line:
+            points: [self.x + self.width * 0.6, self.y + self.height * 0.3, self.x + self.width * 0.7, self.y + self.height * 0.25]
+            width: 3
+        # Legs
+        Line:
+            points: [self.x + self.width * 0.45, self.y + self.height * 0.1, self.x + self.width * 0.4, self.y]
+            width: 3
+        Line:
+            points: [self.x + self.width * 0.55, self.y + self.height * 0.1, self.x + self.width * 0.6, self.y]
+            width: 3
+
+<GameField>:
+    Label:
+        text: '伞兵防线'
+        font_size: '36sp'
+        font_name: 'simhei'
+        size_hint: (None, None)
+        size: self.texture_size
+        pos_hint: {'center_x': 0.5, 'top': 1}
+        color: 1, 1, 1, 1
+
+    Label:
+        text: '得分: ' + str(root.score)
+        font_size: '24sp'
+        font_name: 'simhei'
+        size_hint: (None, None)
+        size: self.texture_size
+        pos_hint: {'x': 0.02, 'top': 0.95}
+        color: 1, 1, 1, 1
+
+    Label:
+        text: '' #'拖动炮台移动，点击屏幕开火。不要让伞兵降落到地面。'
+        font_size: '18sp'
+        font_name: 'simhei'
+        size_hint: (None, None)
+        size: self.texture_size
+        pos_hint: {'x': 0.02, 'top': 0.88}
+        color: 1, 1, 1, 1
